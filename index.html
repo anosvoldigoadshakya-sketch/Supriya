@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Supriya 🌹</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      font-family: 'Segoe UI', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }.card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 30px 25px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: fadeIn 1.2s ease;
+}
+
+h1, h2 {
+  color: #e6397e;
+  margin-bottom: 10px;
+}
+
+h2 { font-size: 24px; }
+
+p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.rose, .flower {
+  font-size: 50px;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 10px;
+}
+
+.btns, .gift-btns {
+  margin-top: 20px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes { background: #ff4d8d; color: white; }
+.no { background: #eee; }
+.gift { background: #ffd1dc; color: #e6397e; font-weight: bold; }
+
+.hidden { display: none; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+  </style>
+</head>
+<body>  <!-- First question -->  <div class="card" id="question">
+    <div class="rose">🌹🌹🌹</div>
+    <h1>Supriya Lama</h1>
+    <p>On this Rose Day, I have one question straight from my heart.</p>
+    <h2>Will you be my Valentine?</h2>
+    <div class="btns">
+      <button class="yes" onclick="yesClicked()">Yes 💗</button>
+      <button class="no" onclick="noClicked()">No 🙃</button>
+    </div>
+  </div>  <!-- Yes page with initial love letter -->  <div class="card hidden" id="yes">
+    <div class="rose">🌹🌷🌺🌸</div>
+    <h1>I LOVE YOUUUU, Supriya 💞</h1>
+    <p>Every time I think of you, my world feels softer, warmer, and brighter. You make ordinary days special just by being you.</p>
+    <p>This rose is a symbol of how much you mean to me 💗</p>
+    <div class="btns">
+      <button class="yes" onclick="showGifts()">Choose a Gift 🎁</button>
+    </div>
+  </div>  <!-- No page -->  <div class="card hidden" id="no">
+    <h1>⚠ Error</h1>
+    <p>Impossible choice detected.<br>God said you gotta be <b>Akhil's Valentine</b> 💘</p>
+    <button class="yes" onclick="reset()">Try again 😌</button>
+  </div>  <!-- Gift selection page -->  <div class="card hidden" id="gifts">
+    <h1>Pick a gift for you 🌹</h1>
+    <div class="gift-btns">
+      <button class="gift" onclick="giftChosen('🌹🌹🌹','Rise Roses')">Gift Box 1</button>
+      <button class="gift" onclick="giftChosen('🌷🌷🌷','Tulips')">Gift Box 2</button>
+      <button class="gift" onclick="giftChosen('💐🌸🌺','Random Flowers')">Gift Box 3</button>
+    </div>
+  </div>  <!-- Gift note page -->  <div class="card hidden" id="giftNote">
+    <div class="flower" id="giftFlower">🌹</div>
+    <h1 id="giftTitle">Gift Note</h1>
+    <p id="giftText">This gift is for you to show how much I adore you, Supriya. Every petal is a part of my heart 💗</p>
+    <button class="yes" onclick="finalPage()">Next ➡️</button>
+  </div>  <!-- Final love page -->  <div class="card hidden" id="final">
+    <h1>Uh uhh…</h1>
+    <h1>I LOVE YOUUUU 💞💗</h1>
+    <p>You are my everything, Supriya. Roses, tulips, or random flowers, they all whisper the same — I love you forever 💖</p>
+  </div>  <script>
+    function yesClicked() {
+      document.getElementById('question').classList.add('hidden');
+      document.getElementById('yes').classList.remove('hidden');
+    }
+
+    function noClicked() {
+      document.getElementById('question').classList.add('hidden');
+      document.getElementById('no').classList.remove('hidden');
+    }
+
+    function reset() {
+      document.getElementById('no').classList.add('hidden');
+      document.getElementById('question').classList.remove('hidden');
+    }
+
+    function showGifts() {
+      document.getElementById('yes').classList.add('hidden');
+      document.getElementById('gifts').classList.remove('hidden');
+    }
+
+    function giftChosen(flowerEmoji, title) {
+      document.getElementById('gifts').classList.add('hidden');
+      document.getElementById('giftNote').classList.remove('hidden');
+      document.getElementById('giftFlower').textContent = flowerEmoji;
+      document.getElementById('giftTitle').textContent = title;
+    }
+
+    function finalPage() {
+      document.getElementById('giftNote').classList.add('hidden');
+      document.getElementById('final').classList.remove('hidden');
+    }
+  </script></body>
+                          </html>
